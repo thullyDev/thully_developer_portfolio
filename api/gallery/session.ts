@@ -11,8 +11,8 @@ import {
 } from "../../src/server/galleryConfig";
 import { json, notConfiguredResponse } from "../../src/server/galleryHttp";
 
-export default async function handler(request: Request): Promise<Response> {
-  if (request.method === "GET") {
+export async function GET(request: Request): Promise<Response> {
+  try {
     const missing = getMissingGallerySecrets();
     return json({
       ok: true,
@@ -20,18 +20,21 @@ export default async function handler(request: Request): Promise<Response> {
       authenticated: await isAuthenticatedRequest(request),
       missing,
     });
+  } catch (error) {
+    return json(
+      {
+        ok: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Could not check gallery posting status.",
+      },
+      500,
+    );
   }
+}
 
-  if (request.method === "DELETE") {
-    return json({ ok: true, authenticated: false }, 200, {
-      "Set-Cookie": clearSessionCookieHeader(request.url),
-    });
-  }
-
-  if (request.method !== "POST") {
-    return json({ ok: false, error: "Method not allowed." }, 405);
-  }
-
+export async function POST(request: Request): Promise<Response> {
   if (!isGalleryPostingConfigured()) {
     return notConfiguredResponse(getMissingGallerySecrets());
   }
@@ -50,5 +53,11 @@ export default async function handler(request: Request): Promise<Response> {
 
   return json({ ok: true, authenticated: true }, 200, {
     "Set-Cookie": sessionCookieHeader(await createSessionToken(), request.url),
+  });
+}
+
+export async function DELETE(request: Request): Promise<Response> {
+  return json({ ok: true, authenticated: false }, 200, {
+    "Set-Cookie": clearSessionCookieHeader(request.url),
   });
 }
