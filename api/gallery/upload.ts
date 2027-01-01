@@ -1,13 +1,13 @@
-import { isAuthenticatedRequest } from "../_lib/galleryAuth";
+import { isAuthenticatedRequest } from "../lib/galleryAuth.js";
 import {
   ALLOWED_MEDIA,
   MAX_UPLOAD_BYTES,
   getMissingGallerySecrets,
   isGalleryPostingConfigured,
-} from "../_lib/galleryConfig";
-import { createGalleryMediaBlob } from "../_lib/galleryGithub";
-import { json, notConfiguredResponse } from "../_lib/galleryHttp";
-import { sendMaybeNode, toWebRequest } from "../_lib/vercelHttp";
+} from "../lib/galleryConfig.js";
+import { createGalleryMediaBlob } from "../lib/galleryGithub.js";
+import { json, notConfiguredResponse } from "../lib/galleryHttp.js";
+import { sendMaybeNode, toWebRequest } from "../lib/vercelHttp.js";
 
 export async function POST(request: Request, res?: unknown) {
   const webRequest = await toWebRequest(request);
