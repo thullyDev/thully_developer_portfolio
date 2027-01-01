@@ -13,6 +13,11 @@ const navLinks = [
     icon: "fas fa-project-diagram",
   },
   {
+    name: "gallery",
+    link: "/gallery",
+    icon: "fas fa-images",
+  },
+  {
     name: "contact",
     link: "/#contact_me",
     icon: "fas fa-envelope",
@@ -28,7 +33,7 @@ const navLinks = [
 export function Nav() {
   return (
     <nav className="main-nav glass-panel mx-auto mb-2 mt-4 max-w-2xl rounded-2xl px-4 py-3">
-      <ul className="nav-list flex flex-wrap items-center justify-center gap-2 md:gap-4">
+      <ul className="nav-list flex flex-wrap items-center justify-center gap-1 sm:gap-2 md:gap-4">
         {navLinks.map(({ name, link, icon, ...rest }, index) => {
           if ("action" in rest && rest.action === "about") {
             return (
@@ -40,7 +45,7 @@ export function Nav() {
                   }
                   data-element=".about-me"
                   data-animate="fade"
-                  className={`nav-link flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium capitalize text-gray-400 transition hover:bg-white/5 hover:text-pink-400 ${trans500}`}
+                  className={`nav-link flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium capitalize text-gray-400 transition hover:bg-white/5 hover:text-pink-400 sm:gap-2 sm:px-3 ${trans500}`}
                 >
                   <Icon icon={icon} /> {name}
                 </button>
@@ -52,7 +57,7 @@ export function Nav() {
             <li key={index} className="nav-item">
               <a
                 href={link}
-                className={`nav-link flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium capitalize text-gray-400 transition hover:bg-white/5 hover:text-pink-400 ${trans500}`}
+                className={`nav-link flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium capitalize text-gray-400 transition hover:bg-white/5 hover:text-pink-400 sm:gap-2 sm:px-3 ${trans500}`}
               >
                 <Icon icon={icon} /> {name}
               </a>

@@ -1,0 +1,18 @@
+---
+import MainLayout from "../layouts/mainLayout.astro"
+import { Gallery as GalleryComponent } from "../components/Gallery/Gallery"
+import { galleryItems } from "../data/gallery"
+---
+
+<MainLayout title={"Gallery"}>
+	<header class="mb-8">
+		<p class="mb-2 text-sm font-medium uppercase tracking-widest text-accent">Gallery</p>
+		<h1 class="text-3xl font-bold tracking-tight md:text-4xl">
+			Art &amp; <span class="section-heading-accent">mechatronics</span>
+		</h1>
+		<p class="mt-2 max-w-xl text-sm text-gray-400">
+			Manga-style artwork and mechatronics builds. Filter by category, then open a piece for a closer look.
+		</p>
+	</header>
+	<GalleryComponent client:load items={galleryItems} />
+</MainLayout>
