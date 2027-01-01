@@ -51,7 +51,7 @@ To add a post:
 }
 ```
 
-3. Save, then rebuild or redeploy. Replace or remove the placeholder items when real posts are ready.
+3. Save, then rebuild or redeploy. The gallery starts empty until the first post is added.
 
 Visitors can filter the gallery with **All**, **Art**, and **Mechatronics**. An empty category shows a short empty-state message.
 

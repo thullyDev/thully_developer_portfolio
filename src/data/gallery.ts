@@ -25,74 +25,9 @@ export type GalleryItem = {
 
 /**
  * Gallery posts. Add a new object here after dropping the media file in
- * `public/gallery/`. Keep placeholder items until real work is ready.
+ * `public/gallery/`.
  */
-export const galleryItems: GalleryItem[] = [
-  {
-    id: "placeholder-art-manga-panel",
-    title: "Placeholder: manga panel",
-    description:
-      "Placeholder description — replace this with a short note about the manga-style piece.",
-    category: "art",
-    media: "/gallery/placeholder-art-manga-panel.svg",
-    date: "2026-01-01",
-  },
-  {
-    id: "placeholder-art-character-sketch",
-    title: "Placeholder: character sketch",
-    description:
-      "Placeholder description — replace this with the story, tools, or process behind the sketch.",
-    category: "art",
-    media: "/gallery/placeholder-art-character-sketch.svg",
-    date: "2026-02-14",
-    link: {
-      url: "https://github.com/thullyDev",
-      label: "Placeholder link",
-    },
-  },
-  {
-    id: "placeholder-art-ink-study",
-    title: "Placeholder: ink study",
-    description:
-      "Placeholder description — replace this with details about the linework or study.",
-    category: "art",
-    media: "/gallery/placeholder-art-ink-study.svg",
-  },
-  {
-    id: "placeholder-mech-robot-arm",
-    title: "Placeholder: robot arm",
-    description:
-      "Placeholder description — replace this with a short build summary for the mechanism.",
-    category: "mechatronics",
-    media: "/gallery/placeholder-mech-robot-arm.svg",
-    date: "2026-03-08",
-    link: {
-      url: "https://github.com/thullyDev",
-      label: "Placeholder GitHub",
-    },
-  },
-  {
-    id: "placeholder-mech-sensor-rig",
-    title: "Placeholder: sensor rig",
-    description:
-      "Placeholder description — replace this with notes on the electronics, sensors, or firmware.",
-    category: "mechatronics",
-    media: "/gallery/placeholder-mech-sensor-rig.svg",
-    date: "2026-04-20",
-    link: {
-      url: "https://github.com/thullyDev",
-      label: "Placeholder build log",
-    },
-  },
-  {
-    id: "placeholder-mech-chassis",
-    title: "Placeholder: rover chassis",
-    description:
-      "Placeholder description — replace this with the chassis, drive, or robotics project write-up.",
-    category: "mechatronics",
-    media: "/gallery/placeholder-mech-chassis.svg",
-  },
-];
+export const galleryItems: GalleryItem[] = [];
 
 export function resolveMediaType(item: GalleryItem): GalleryMediaType {
   if (item.mediaType) return item.mediaType;
