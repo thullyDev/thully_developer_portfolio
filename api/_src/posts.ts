@@ -1,16 +1,16 @@
-import type { GalleryCategory, GalleryItem } from "../lib/galleryTypes.js";
-import { isAuthenticatedRequest } from "../lib/galleryAuth.js";
+import type { GalleryCategory, GalleryItem } from "../_lib/galleryTypes.js";
+import { isAuthenticatedRequest } from "../_lib/galleryAuth.js";
 import {
   getMissingGallerySecrets,
   isGalleryPostingConfigured,
-} from "../lib/galleryConfig.js";
+} from "../_lib/galleryConfig.js";
 import {
   deleteGalleryPost,
   listGalleryPostsFromGithub,
   publishGalleryPosts,
-} from "../lib/galleryGithub.js";
-import { json, notConfiguredResponse } from "../lib/galleryHttp.js";
-import { sendMaybeNode, toWebRequest } from "../lib/vercelHttp.js";
+} from "../_lib/galleryGithub.js";
+import { json, notConfiguredResponse } from "../_lib/galleryHttp.js";
+import { sendMaybeNode, toWebRequest } from "../_lib/vercelHttp.js";
 
 function unauthorized(): Response {
   return json({ ok: false, error: "Owner login required." }, 401);
