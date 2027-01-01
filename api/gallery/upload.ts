@@ -1,12 +1,12 @@
-import { isAuthenticatedRequest } from "../../src/server/galleryAuth";
+import { isAuthenticatedRequest } from "../_lib/galleryAuth";
 import {
   ALLOWED_MEDIA,
   MAX_UPLOAD_BYTES,
   getMissingGallerySecrets,
   isGalleryPostingConfigured,
-} from "../../src/server/galleryConfig";
-import { createGalleryMediaBlob } from "../../src/server/galleryGithub";
-import { json, notConfiguredResponse } from "../../src/server/galleryHttp";
+} from "../_lib/galleryConfig";
+import { createGalleryMediaBlob } from "../_lib/galleryGithub";
+import { json, notConfiguredResponse } from "../_lib/galleryHttp";
 import { sendMaybeNode, toWebRequest } from "../_lib/vercelHttp";
 
 export async function POST(request: Request, res?: unknown) {

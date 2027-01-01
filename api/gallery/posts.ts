@@ -1,15 +1,15 @@
-import type { GalleryCategory, GalleryItem } from "../../src/data/gallery";
-import { isAuthenticatedRequest } from "../../src/server/galleryAuth";
+import type { GalleryCategory, GalleryItem } from "../_lib/galleryTypes";
+import { isAuthenticatedRequest } from "../_lib/galleryAuth";
 import {
   getMissingGallerySecrets,
   isGalleryPostingConfigured,
-} from "../../src/server/galleryConfig";
+} from "../_lib/galleryConfig";
 import {
   deleteGalleryPost,
   listGalleryPostsFromGithub,
   publishGalleryPosts,
-} from "../../src/server/galleryGithub";
-import { json, notConfiguredResponse } from "../../src/server/galleryHttp";
+} from "../_lib/galleryGithub";
+import { json, notConfiguredResponse } from "../_lib/galleryHttp";
 import { sendMaybeNode, toWebRequest } from "../_lib/vercelHttp";
 
 function unauthorized(): Response {
