@@ -10,6 +10,7 @@ import {
   publishGalleryPosts,
 } from "../../src/server/galleryGithub";
 import { json, notConfiguredResponse } from "../../src/server/galleryHttp";
+import { sendMaybeNode, toWebRequest } from "../_lib/vercelHttp";
 
 function unauthorized(): Response {
   return json({ ok: false, error: "Owner login required." }, 401);
@@ -247,14 +248,20 @@ async function removePost(request: Request): Promise<Response> {
   }
 }
 
-export async function GET(request: Request): Promise<Response> {
-  return listPosts(request);
+export async function GET(request: Request, res?: unknown) {
+  return sendMaybeNode(await listPosts(await toWebRequest(request)), res as never);
 }
 
-export async function POST(request: Request): Promise<Response> {
-  return createPost(request);
+export async function POST(request: Request, res?: unknown) {
+  return sendMaybeNode(
+    await createPost(await toWebRequest(request)),
+    res as never,
+  );
 }
 
-export async function DELETE(request: Request): Promise<Response> {
-  return removePost(request);
+export async function DELETE(request: Request, res?: unknown) {
+  return sendMaybeNode(
+    await removePost(await toWebRequest(request)),
+    res as never,
+  );
 }
