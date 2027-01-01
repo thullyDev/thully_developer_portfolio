@@ -154,8 +154,13 @@ async function toWebRequest(input) {
     body
   });
 }
+function isNodeResponse(value) {
+  return Boolean(
+    value && typeof value === "object" && "setHeader" in value && "end" in value && typeof value.setHeader === "function" && typeof value.end === "function"
+  );
+}
 async function sendMaybeNode(response, res) {
-  if (!res) return response;
+  if (!isNodeResponse(res)) return response;
   res.statusCode = response.status;
   response.headers.forEach((value, key) => res.setHeader(key, value));
   res.end(new Uint8Array(await response.arrayBuffer()));
