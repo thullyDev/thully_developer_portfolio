@@ -18,14 +18,22 @@ export function SideBar({
       <article>
         <div className="inner-con flex flex-col gap-6">
           <div className="profile-con flex justify-center">
-            <a href="/" title="Home" className="home-link group relative block">
+            <button
+              type="button"
+              title="Gallery posting"
+              aria-label="Open gallery posting"
+              className="home-link group relative block"
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("open-owner-gallery"))
+              }
+            >
               <span className="absolute -inset-1 rounded-full bg-gradient-to-tr from-pink-500/40 to-violet-500/30 opacity-75 blur-md transition group-hover:opacity-100" />
               <img
                 src={profileImageUrl}
                 alt={userName}
                 className="relative h-48 w-48 rounded-full border-2 border-white/10 object-cover shadow-glow md:h-56 md:w-56"
               />
-            </a>
+            </button>
           </div>
           <div className="name-details-con flex flex-col justify-center gap-3 text-center">
             <span className="name-con flex flex-col gap-1">
@@ -50,7 +58,9 @@ export function SideBar({
                 className={`inline-flex items-center justify-center gap-2 text-sm text-gray-400 transition hover:text-pink-400 ${trans500}`}
               >
                 <Icon icon="fab fa-github" />
-                <span className="truncate">{githubLink.replace("https://", "")}</span>
+                <span className="truncate">
+                  {githubLink.replace("https://", "")}
+                </span>
               </a>
               <a
                 href={`mailto:${email}`}
@@ -65,7 +75,12 @@ export function SideBar({
             </p>
           </div>
           <div className="flex flex-col items-center gap-4">
-            <a href={donateLink} target="_blank" rel="noreferrer" className="donate-link">
+            <a
+              href={donateLink}
+              target="_blank"
+              rel="noreferrer"
+              className="donate-link"
+            >
               <img
                 src={`https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=${donateSlug}&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00`}
                 alt="Buy me a coffee"

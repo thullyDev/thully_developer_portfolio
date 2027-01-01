@@ -3,6 +3,7 @@ import { Header } from "../components/Header/Header"
 import { Footer } from "../components/Footer/Footer"
 import { OuterLoader } from "../components/OuterLoader/OuterLoader"
 import { AboutMe } from "../components/AboutMe/AboutMe"
+import { OwnerGallery } from "../components/OwnerGallery/OwnerGallery"
 import { AlertBox } from "../components/AlertBox/AlertBox"
 import type { SocialLink, FooterProps } from "../components/Footer/types"
 import { SideBar } from "../components/SideBar/SideBar"
@@ -104,6 +105,7 @@ const footerProps: FooterProps = {
 				<Footer {...footerProps} />
 			</div>
 			<AboutMe client:load />
+			<OwnerGallery client:load />
 			<AlertBox />
 			<OuterLoader />
 		</div>

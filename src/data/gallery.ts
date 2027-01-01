@@ -1,3 +1,5 @@
+import galleryData from "./gallery.json";
+
 export type GalleryCategory = "art" | "mechatronics";
 
 export type GalleryMediaType = "image" | "gif" | "video";
@@ -24,10 +26,11 @@ export type GalleryItem = {
 };
 
 /**
- * Gallery posts. Add a new object here after dropping the media file in
- * `public/gallery/`.
+ * Gallery posts. The owner posting form updates `gallery.json`.
+ * You can also add a post by hand: drop the media file in `public/gallery/`
+ * and add an object to that JSON array.
  */
-export const galleryItems: GalleryItem[] = [];
+export const galleryItems: GalleryItem[] = galleryData as GalleryItem[];
 
 export function resolveMediaType(item: GalleryItem): GalleryMediaType {
   if (item.mediaType) return item.mediaType;
