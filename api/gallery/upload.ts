@@ -8,10 +8,7 @@ import {
 import { createGalleryMediaBlob } from "../../src/server/galleryGithub";
 import { json, notConfiguredResponse } from "../../src/server/galleryHttp";
 
-export default async function handler(request: Request): Promise<Response> {
-  if (request.method !== "POST") {
-    return json({ ok: false, error: "Method not allowed." }, 405);
-  }
+export async function POST(request: Request): Promise<Response> {
   if (!isGalleryPostingConfigured()) {
     return notConfiguredResponse(getMissingGallerySecrets());
   }

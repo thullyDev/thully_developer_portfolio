@@ -247,9 +247,14 @@ async function removePost(request: Request): Promise<Response> {
   }
 }
 
-export default async function handler(request: Request): Promise<Response> {
-  if (request.method === "GET") return listPosts(request);
-  if (request.method === "POST") return createPost(request);
-  if (request.method === "DELETE") return removePost(request);
-  return json({ ok: false, error: "Method not allowed." }, 405);
+export async function GET(request: Request): Promise<Response> {
+  return listPosts(request);
+}
+
+export async function POST(request: Request): Promise<Response> {
+  return createPost(request);
+}
+
+export async function DELETE(request: Request): Promise<Response> {
+  return removePost(request);
 }
