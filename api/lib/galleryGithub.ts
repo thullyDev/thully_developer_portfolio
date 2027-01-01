@@ -1,10 +1,10 @@
-import type { GalleryItem } from "./galleryTypes";
+import type { GalleryItem } from "./galleryTypes.js";
 import {
   getGithubRepo,
   getGithubToken,
   getProductionBranch,
   getSyncBranch,
-} from "./galleryConfig";
+} from "./galleryConfig.js";
 
 const GITHUB_API = "https://api.github.com";
 const GALLERY_JSON_PATH = "src/data/gallery.json";

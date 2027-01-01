@@ -3,7 +3,7 @@ import {
   SESSION_TTL_SECONDS,
   getGalleryAdminPassword,
   isGalleryPostingConfigured,
-} from "./galleryConfig";
+} from "./galleryConfig.js";
 
 async function sign(value: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(

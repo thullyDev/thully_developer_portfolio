@@ -4,13 +4,13 @@ import {
   isAuthenticatedRequest,
   passwordsMatch,
   sessionCookieHeader,
-} from "../_lib/galleryAuth";
+} from "../lib/galleryAuth.js";
 import {
   getMissingGallerySecrets,
   isGalleryPostingConfigured,
-} from "../_lib/galleryConfig";
-import { json, notConfiguredResponse } from "../_lib/galleryHttp";
-import { sendMaybeNode, toWebRequest } from "../_lib/vercelHttp";
+} from "../lib/galleryConfig.js";
+import { json, notConfiguredResponse } from "../lib/galleryHttp.js";
+import { sendMaybeNode, toWebRequest } from "../lib/vercelHttp.js";
 
 export async function GET(request: Request, res?: unknown) {
   try {
