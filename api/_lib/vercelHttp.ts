@@ -68,11 +68,22 @@ export async function toWebRequest(input: Request | NodeLikeRequest): Promise<Re
   });
 }
 
+function isNodeResponse(value: unknown): value is NodeLikeResponse {
+  return Boolean(
+    value &&
+      typeof value === "object" &&
+      "setHeader" in value &&
+      "end" in value &&
+      typeof (value as NodeLikeResponse).setHeader === "function" &&
+      typeof (value as NodeLikeResponse).end === "function",
+  );
+}
+
 export async function sendMaybeNode(
   response: Response,
-  res?: NodeLikeResponse,
+  res?: unknown,
 ): Promise<Response | void> {
-  if (!res) return response;
+  if (!isNodeResponse(res)) return response;
   res.statusCode = response.status;
   response.headers.forEach((value, key) => res.setHeader(key, value));
   res.end(new Uint8Array(await response.arrayBuffer()));
